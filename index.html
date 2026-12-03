@@ -2,49 +2,169 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>84-Day Product Management Learning Planner</title>
+<title>Study Spark · 84-Day PM Learning Planner</title>
+<link rel="icon" type="image/png" href="./assets/favicon.png">
+<link rel="apple-touch-icon" href="./assets/favicon.png">
 <style>
 :root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#657089;--line:#e5e9f1;--accent:#5b5bd6;--accent2:#e9e9ff;--green:#16845b;--shadow:0 8px 28px rgba(20,30,60,.07)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
-header{background:linear-gradient(130deg,#171d3b,#353a86 65%,#6263d8);color:#fff;padding:38px 20px 34px}
-.wrap{max-width:1100px;margin:auto;padding:0 18px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:800;opacity:.75}
-h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:10px 0}.sub{max-width:720px;color:#e1e3ff;margin:10px 0 0}
-main{padding:24px 0 60px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-2px}
+header{background:linear-gradient(130deg,#171d3b,#353a86 65%,#6263d8);color:#fff;padding:34px 20px 30px}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+.hero{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand-logo{width:96px;height:96px;border-radius:20px;object-fit:cover;background:#efece4;border:2px solid rgba(255,255,255,.28);box-shadow:0 12px 28px rgba(10,14,35,.28);flex-shrink:0}
+.brand-badge{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.14);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:800;opacity:.75}
+h1{font-size:clamp(26px,4.6vw,40px);line-height:1.1;margin:8px 0}.sub{max-width:720px;color:#e1e3ff;margin:8px 0 0}
+main{padding:24px 0 60px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-2px}
 .stat,.panel,.week{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
 .stat{padding:16px}.stat strong{font-size:25px;display:block}.stat span{color:var(--muted);font-size:12px}
 .progress-panel{margin:16px 0;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:16px}
 .progress-head{display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:700}.track{height:11px;background:#eceef5;border-radius:99px;overflow:hidden;margin:12px 0 6px}.fill{height:100%;width:0;background:linear-gradient(90deg,#5b5bd6,#20a477);transition:width .2s}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.controls input,.controls select{border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);font:inherit}.controls input{flex:1;min-width:210px}
-button{border:0;border-radius:10px;padding:10px 13px;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}button.secondary{background:#eceeff;color:#38388c}button.danger{background:#fff0f0;color:#a33}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.tab-btn{background:#eceeff;color:#38388c;border-radius:11px;padding:10px 16px;font-weight:800;display:inline-flex;align-items:center;gap:8px}
+.tab-btn.active{background:var(--accent);color:#fff}
+.tab-count{font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(0,0,0,.09)}
+.tab-btn.active .tab-count{background:rgba(255,255,255,.22)}
+.view-hidden{display:none!important}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.controls input,.controls select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);font:inherit}.controls input{flex:1;min-width:210px}
+button{border:0;border-radius:10px;padding:10px 13px;background:var(--accent);color:#fff;font-weight:700;cursor:pointer;font-size:13px}button.secondary{background:#eceeff;color:#38388c}button.danger{background:#fff0f0;color:#a33}button.ghost{background:#f3f5fa;color:#414b61}button.sm{padding:6px 10px;font-size:12px;border-radius:8px}
 .phase-intro{padding:17px 19px;margin:18px 0;background:#f0f1ff;border:1px solid #dfe0ff;border-radius:14px}.phase-intro strong{display:block;margin-bottom:4px}.phase-intro p{margin:0;color:#4f5571}
 .week{margin:13px 0;overflow:hidden}.week summary{list-style:none;cursor:pointer;padding:17px 19px;display:flex;align-items:center;gap:12px}.week summary::-webkit-details-marker{display:none}.week summary:after{content:"＋";margin-left:auto;color:var(--muted);font-size:20px}.week[open] summary:after{content:"−"}
 .week-title{font-weight:800}.week-meta{color:var(--muted);font-size:12px}.week-progress{margin-left:auto;font-size:12px;color:var(--green);font-weight:800}
-.day{border-top:1px solid var(--line);padding:17px 19px;display:grid;grid-template-columns:28px 1fr;gap:12px}.day.done{background:#f5fbf8}.day input[type=checkbox]{width:19px;height:19px;margin:4px 0;accent-color:var(--green);cursor:pointer}
+.day{border-top:1px solid var(--line);padding:17px 19px;display:grid;grid-template-columns:28px 1fr;gap:12px;transition:background .25s}.day.done{background:#f5fbf8}.day.flash{background:#fff8db!important}
+.day input[type=checkbox]{width:19px;height:19px;margin:4px 0;accent-color:var(--green);cursor:pointer}
 .day-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.day-number{font-size:11px;font-weight:800;color:#5b5bd6;background:#eeeeff;padding:3px 8px;border-radius:99px}.day h3{font-size:16px;margin:0}.tag{font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;color:#58627b;background:#f0f2f7;padding:3px 7px;border-radius:6px}
 .day p{margin:7px 0;color:#414b61}.deliver{font-size:13px;color:#28694f;background:#edf8f2;padding:8px 10px;border-radius:8px;margin-top:8px}.search{font-size:13px;color:#59627a;margin-top:7px}.search b{color:#353d55}.notes{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:9px;font:13px inherit;min-height:42px;resize:vertical}
+.day-links{margin-top:10px;padding:10px 12px;background:#f8f9fd;border:1px solid var(--line);border-radius:10px}
+.day-links-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700;color:#414b61}
+.day-link-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.day-link-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px}
+.day-link-row a{color:var(--ink);font-weight:600;text-decoration:none;word-break:break-word}.day-link-row a:hover{color:var(--accent);text-decoration:underline}
+.inline-link-form{display:grid;grid-template-columns:110px 1fr 1.4fr 140px auto;gap:7px;margin-top:8px}
+.inline-link-form input,.inline-link-form select,.org-form input,.org-form select,.org-form textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:13px inherit;background:#fff;color:var(--ink)}
+.type-pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.type-chatgpt{background:#e7f7f1;color:#0e6f52}
+.type-docs{background:#eaf1ff;color:#2753b8}
+.type-research{background:#fff3e2;color:#a5590c}
+.folder-pill{font-size:11px;font-weight:700;color:#4b556e;background:#eef1f7;padding:2px 8px;border-radius:99px}
+.status-pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+.st-to-review{background:#f3f4f8;color:#556079}
+.st-in-progress{background:#edeaff;color:#4f46c5}
+.st-reviewed{background:#e6f6ee;color:#157952}
+.org-panel{padding:18px;margin-bottom:16px}
+.org-panel h2{margin:0 0 4px;font-size:18px}
+.org-sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.org-form{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.org-form .span-2{grid-column:span 2}.org-form .span-3{grid-column:span 3}.org-form .span-6{grid-column:span 6}
+.type-switch{display:flex;gap:6px;flex-wrap:wrap}
+.type-choice{background:#f3f5fa;color:#414b61;border:1px solid var(--line);padding:8px 12px;border-radius:9px;font-weight:700;font-size:13px}
+.type-choice.active{border-color:var(--accent);background:#eceeff;color:#2f3193}
+.folder-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip-btn{background:#fff;border:1px solid var(--line);color:#414b61;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:700}
+.chip-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.group-block{margin:16px 0}
+.group-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;padding:0 4px}
+.group-head h3{margin:0;font-size:15px}.group-head span{font-size:12px;color:var(--muted);font-weight:700}
+.link-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.link-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px}
+.link-card-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pin-btn{margin-left:auto;background:transparent;color:#9aa3b8;padding:2px 6px;font-size:16px;line-height:1}
+.pin-btn.pinned{color:#e09b14}
+.link-title{font-weight:800;font-size:15px;color:var(--ink);text-decoration:none;word-break:break-word}.link-title:hover{color:var(--accent);text-decoration:underline}
+.link-url{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.link-note{font-size:13px;color:#414b61;background:#f8f9fd;padding:7px 9px;border-radius:8px;margin:0}
+.link-tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag-chip{font-size:11px;background:#f0f2f7;color:#525d76;padding:2px 7px;border-radius:6px;font-weight:600}
+.link-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
+.link-actions select{border:1px solid var(--line);border-radius:7px;padding:4px 7px;font-size:12px;background:#fff;color:var(--ink)}
 .footer{color:var(--muted);font-size:12px;text-align:center;margin-top:28px}.empty{padding:30px;text-align:center;color:var(--muted)}
-@media(max-width:650px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.week summary{padding:14px}.day{padding:14px}.week-progress{margin-left:0}.week summary{flex-wrap:wrap}}
-@media print{body{background:#fff}.controls,button,.notes{display:none}.week{break-inside:avoid;box-shadow:none}.week:not([open]) .day{display:grid}header{background:#222!important;print-color-adjust:exact}}
+@media(max-width:780px){.stats{grid-template-columns:1fr 1fr}.inline-link-form{grid-template-columns:1fr 1fr}.org-form{grid-template-columns:1fr 1fr}.org-form .span-2,.org-form .span-3,.org-form .span-6{grid-column:span 2}}
+@media(max-width:540px){.inline-link-form{grid-template-columns:1fr}.org-form{grid-template-columns:1fr}.org-form .span-2,.org-form .span-3,.org-form .span-6{grid-column:span 1}.brand-logo{width:76px;height:76px}.week summary{padding:14px;flex-wrap:wrap}.day{padding:14px}.week-progress{margin-left:0}}
+@media print{body{background:#fff}.controls,button,.notes,.tabs,.inline-link-form,#organizerView{display:none}.week{break-inside:avoid;box-shadow:none}.week:not([open]) .day{display:grid}header{background:#222!important;print-color-adjust:exact}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="eyebrow">Career growth · 12 weeks · 84 days</div><h1>Product Management<br>Learning Planner</h1><p class="sub">A practical path from broad product fluency to deeper, job-ready capability. Complete one focused session each day, save your notes, and build evidence of what you can do.</p></div></header>
+<header><div class="wrap"><div class="hero"><img class="brand-logo" src="./assets/study-spark-logo.jpg" alt="Study Spark logo"><div><div class="brand-badge">Study Spark · Learning Hub</div><div class="eyebrow">Career growth · 12 weeks · 84 days</div><h1>Product Management<br>Learning Planner</h1><p class="sub">A practical path from broad product fluency to deeper, job-ready capability. Complete one focused session each day, save your notes, and keep your ChatGPT chats, docs, and research links organised.</p></div></div></div></header>
 <main class="wrap">
 <div class="stats">
  <div class="stat"><strong id="doneCount">0 / 84</strong><span>Days completed</span></div>
  <div class="stat"><strong id="percent">0%</strong><span>Overall progress</span></div>
  <div class="stat"><strong id="streakHint">Start today</strong><span>Keep the rhythm steady</span></div>
+ <div class="stat"><strong id="linksCountStat">0</strong><span id="linksBreakdown">ChatGPT · Docs · Research</span></div>
 </div>
-<section class="progress-panel"><div class="progress-head"><span>Your 84-day progress</span><span id="progressLabel">0 of 84 complete</span></div><div class="track"><div class="fill" id="bar"></div></div><small style="color:var(--muted)">Your checkmarks and notes save automatically in this browser on this device.</small></section>
-<div class="phase-intro"><strong>How to use this planner</strong><p>Weeks 1–4 give you a working map of all five core PM areas. Weeks 5–12 deepen the skills through practical exercises and portfolio-style outputs. Aim for 45–60 minutes on weekdays and 60–90 minutes for the weekly application/review session. If you miss a day, continue where you left off—do not double the workload.</p></div>
+<section class="progress-panel"><div class="progress-head"><span>Your 84-day progress</span><span id="progressLabel">0 of 84 complete</span></div><div class="track"><div class="fill" id="bar"></div></div><small style="color:var(--muted)">Your checkmarks, notes, and saved links save automatically in this browser on this device. Use Export/Import to back up or move across devices.</small></section>
+<div class="tabs" role="tablist">
+ <button class="tab-btn active" id="tabPlanner" type="button">84-Day Planner</button>
+ <button class="tab-btn" id="tabOrganizer" type="button">My Links &amp; Organizer <span class="tab-count" id="tabLinksBadge">0</span></button>
+</div>
+<div id="plannerView">
+<div class="phase-intro"><strong>How to use this planner</strong><p>Weeks 1–4 give you a working map of all five core PM areas. Weeks 5–12 deepen the skills through practical exercises and portfolio-style outputs. Aim for 45–60 minutes on weekdays and 60–90 minutes for the weekly application/review session. Attach your ChatGPT conversations, Google/Notion docs, and research links right inside any day or manage them all in <b>My Links &amp; Organizer</b>.</p></div>
 <div class="controls">
- <input id="search" type="search" placeholder="Search topics, tasks or keywords…">
+ <input id="search" type="search" placeholder="Search topics, tasks, notes or saved links…">
  <select id="filter"><option value="all">All days</option><option value="todo">Not completed</option><option value="done">Completed</option></select>
- <button class="secondary" id="expand">Expand all</button><button class="secondary" id="collapse">Collapse all</button>
- <button class="secondary" id="export">Export progress</button><button class="danger" id="reset">Reset progress</button>
+ <button class="secondary" id="expand" type="button">Expand all</button><button class="secondary" id="collapse" type="button">Collapse all</button>
+ <button class="secondary" id="export" type="button">Export backup</button><button class="secondary" id="importBtn" type="button">Import backup</button><input id="importFile" type="file" accept="application/json,.json" hidden>
+ <button class="danger" id="reset" type="button">Reset progress</button>
 </div>
 <div id="planner"></div>
-<p class="footer">Designed as a self-paced learning system. Use the suggested search phrases to find current articles, videos, documentation and examples. Focus on understanding and application—not collecting certificates.</p>
+</div>
+<div id="organizerView" class="view-hidden">
+ <section class="panel org-panel">
+  <h2 id="orgFormTitle">Save a ChatGPT, Docs, or Research link</h2>
+  <p class="org-sub">Keep all your AI prompts/threads, PRDs &amp; notes docs, and research articles organised by collection, day, tags, and review status.</p>
+  <form id="orgForm" class="org-form">
+   <div class="span-6 type-switch" id="orgTypeSwitch">
+    <button type="button" class="type-choice active" data-type="chatgpt">💬 ChatGPT Link</button>
+    <button type="button" class="type-choice" data-type="docs">📄 Docs Link</button>
+    <button type="button" class="type-choice" data-type="research">🔎 Research Link</button>
+   </div>
+   <input type="hidden" id="orgEditId" value="">
+   <input class="span-2" id="orgTitle" type="text" placeholder="Title (e.g. RICE scoring chat or PRD draft)">
+   <input class="span-2" id="orgUrl" type="text" inputmode="url" required placeholder="https://chatgpt.com/c/... or docs / article URL">
+   <select id="orgFolder" aria-label="Collection"></select>
+   <select id="orgDay" aria-label="Linked day"></select>
+   <input class="span-2" id="orgTags" type="text" placeholder="Tags (comma separated: prd, sql, interview)">
+   <select id="orgStatus" aria-label="Status">
+    <option value="to-review">Status: To Review</option>
+    <option value="in-progress">Status: In Progress</option>
+    <option value="reviewed">Status: Reviewed</option>
+   </select>
+   <input class="span-2" id="orgNote" type="text" placeholder="Quick takeaway or why you saved this…">
+   <div style="display:flex;gap:8px;align-items:center">
+    <button type="submit" id="orgSubmitBtn" style="flex:1">Save Link</button>
+    <button type="button" class="ghost view-hidden" id="orgCancelEdit">Cancel</button>
+   </div>
+  </form>
+ </section>
+ <section class="panel org-panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+   <div><h2 style="margin-bottom:2px">Organiser Workspace</h2><p class="org-sub" style="margin-bottom:0">Filter by type, collection folder, review status, or group links by topic or day.</p></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <input id="newFolderInput" type="text" placeholder="New collection name…" style="border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:13px inherit">
+    <button type="button" class="secondary sm" id="addFolderBtn">+ New Collection</button>
+   </div>
+  </div>
+  <div class="folder-bar" id="orgTypeFilterBar"></div>
+  <div class="folder-bar" id="orgFolderBar"></div>
+  <div class="controls" style="margin:12px 0 6px">
+   <input id="orgSearch" type="search" placeholder="Search saved links by title, URL, tags, notes or day…">
+   <select id="orgStatusFilter">
+    <option value="all">All statuses</option>
+    <option value="to-review">To Review</option>
+    <option value="in-progress">In Progress</option>
+    <option value="reviewed">Reviewed</option>
+   </select>
+   <select id="orgGroupBy">
+    <option value="folder">Group by Collection</option>
+    <option value="type">Group by Type (ChatGPT / Docs / Research)</option>
+    <option value="day">Group by Linked Day</option>
+    <option value="none">Flat list (Pinned first)</option>
+   </select>
+  </div>
+ </section>
+ <div id="orgResults"></div>
+</div>
+<p class="footer">Study Spark · Designed as a self-paced learning system. Use the suggested search phrases to find current articles, videos, documentation and examples, and keep your ChatGPT threads, docs, and research organised in one place.</p>
 </main>
 <script>
 const weeks = [
@@ -140,51 +260,499 @@ const weeks = [
 ]}
 ];
 const storeKey='pm84planner-v1';
-let state=JSON.parse(localStorage.getItem(storeKey)||'{}');
+const vaultKey='pm84planner-links-v1';
+const DEFAULT_FOLDERS=['General','Product Fundamentals','Analytics & SQL','Technical & AI','Strategy & GTM','Interview Prep'];
+const LINK_TYPES={
+ chatgpt:{label:'ChatGPT',icon:'💬',cls:'type-chatgpt',placeholder:'https://chatgpt.com/c/...'},
+ docs:{label:'Docs',icon:'📄',cls:'type-docs',placeholder:'https://docs.google.com/...'},
+ research:{label:'Research',icon:'🔎',cls:'type-research',placeholder:'https://...'}
+};
+const LINK_STATUS={
+ 'to-review':{label:'To Review',cls:'st-to-review'},
+ 'in-progress':{label:'In Progress',cls:'st-in-progress'},
+ 'reviewed':{label:'Reviewed',cls:'st-reviewed'}
+};
+
+function loadJson(key,fallback){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback}catch{return fallback}}
+let state=loadJson(storeKey,{});
+let vault=loadJson(vaultKey,{folders:[...DEFAULT_FOLDERS],links:[]});
+if(!Array.isArray(vault.folders)||!vault.folders.length)vault.folders=[...DEFAULT_FOLDERS];
+if(!Array.isArray(vault.links))vault.links=[];
+
+let activeTab='planner';
+let selectedOrgType='chatgpt';
+let orgTypeFilter='all';
+let orgFolderFilter='all';
+
 const allDays=weeks.flatMap((w,wi)=>w.days.map((d,di)=>({w:wi,d:di,global:wi*7+di+1,data:d})));
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function normalizeUrl(raw){
+ const v=String(raw||'').trim();
+ if(!v)return '';
+ const withScheme=/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(v)?v:'https://'+v;
+ try{const u=new URL(withScheme);return (u.protocol==='http:'||u.protocol==='https:')?u.href:''}catch{return ''}
+}
+function defaultTitleForUrl(url,type){
+ try{
+  const u=new URL(url);
+  const host=u.hostname.replace(/^www\./,'');
+  if(type==='chatgpt')return 'ChatGPT Thread · '+host;
+  if(type==='docs')return 'Docs · '+host;
+  return host+(u.pathname&&u.pathname!=='/'?u.pathname.slice(0,28):'');
+ }catch{return LINK_TYPES[type]?.label||'Saved Link'}
+}
+function defaultFolderForDay(dayNum){
+ if(!dayNum)return 'General';
+ const week=Math.ceil(dayNum/7);
+ if(week===1||week===5||week===6)return 'Product Fundamentals';
+ if(week===2||week===7)return 'Analytics & SQL';
+ if(week===3||week===8)return 'Technical & AI';
+ if(week===4||week===9)return 'Strategy & GTM';
+ return 'Interview Prep';
+}
+function daySummaryLabel(dayNum){
+ if(!dayNum)return 'General / Unassigned';
+ const item=allDays[dayNum-1];
+ return item?`Day ${String(dayNum).padStart(2,'0')} · ${item.data[0]}`:`Day ${String(dayNum).padStart(2,'0')}`;
+}
 function save(){localStorage.setItem(storeKey,JSON.stringify(state));renderProgress()}
-function isDone(n){return !!state[n]?.done}
+function saveVault(){localStorage.setItem(vaultKey,JSON.stringify(vault));renderLinkStats();if(activeTab==='organizer')renderOrganizer()}
+
+function renderLinkStats(){
+ const total=vault.links.length;
+ const cChat=vault.links.filter(l=>l.type==='chatgpt').length;
+ const cDocs=vault.links.filter(l=>l.type==='docs').length;
+ const cRes=vault.links.filter(l=>l.type==='research').length;
+ document.getElementById('linksCountStat').textContent=total;
+ document.getElementById('linksBreakdown').textContent=`${cChat} ChatGPT · ${cDocs} Docs · ${cRes} Research`;
+ document.getElementById('tabLinksBadge').textContent=total;
+}
+
 function renderProgress(){
- const count=allDays.filter(x=>isDone(x.global)).length, pct=Math.round(count/84*100);
+ const count=allDays.filter(x=>!!state[x.global]?.done).length, pct=Math.round(count/84*100);
  document.getElementById('doneCount').textContent=`${count} / 84`;
  document.getElementById('percent').textContent=pct+'%';
  document.getElementById('progressLabel').textContent=`${count} of 84 complete`;
  document.getElementById('bar').style.width=pct+'%';
  document.getElementById('streakHint').textContent=count===0?'Start today':count===84?'Plan completed!':'Keep going';
- weeks.forEach((w,i)=>{const n=w.days.filter((d,j)=>isDone(i*7+j+1)).length;const el=document.querySelector(`[data-week-progress="${i}"]`);if(el)el.textContent=`${n}/7 done`});
+ weeks.forEach((w,i)=>{const n=w.days.filter((d,j)=>!!state[i*7+j+1]?.done).length;const el=document.querySelector(`[data-week-progress="${i}"]`);if(el)el.textContent=`${n}/7 done`});
 }
+
+function addSavedLink({type,title,url,folder,day,tags,status,note}){
+ const cleanUrl=normalizeUrl(url);
+ if(!cleanUrl){alert('Please enter a valid http:// or https:// link.');return false}
+ const t=LINK_TYPES[type]?type:'research';
+ const cleanFolder=(folder&&vault.folders.includes(folder))?folder:'General';
+ const cleanTags=Array.isArray(tags)?tags:String(tags||'').split(',').map(x=>x.trim()).filter(Boolean);
+ const item={
+  id:'lnk_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6),
+  type:t,
+  title:String(title||'').trim()||defaultTitleForUrl(cleanUrl,t),
+  url:cleanUrl,
+  folder:cleanFolder,
+  day:Number(day)||0,
+  tags:cleanTags,
+  status:LINK_STATUS[status]?status:'to-review',
+  pinned:false,
+  note:String(note||'').trim(),
+  createdAt:new Date().toISOString()
+ };
+ vault.links.unshift(item);
+ saveVault();
+ return true;
+}
+
+function deleteSavedLink(id){
+ vault.links=vault.links.filter(l=>l.id!==id);
+ saveVault();
+ if(activeTab==='planner')render();
+}
+
+function togglePinLink(id){
+ const item=vault.links.find(l=>l.id===id);
+ if(!item)return;
+ item.pinned=!item.pinned;
+ saveVault();
+}
+
+function buildDayLinksSection(dayNum){
+ const box=document.createElement('div');
+ box.className='day-links';
+ const dayLinks=vault.links.filter(l=>l.day===dayNum);
+ const head=document.createElement('div');
+ head.className='day-links-head';
+ head.innerHTML=`<span>Saved links for Day ${String(dayNum).padStart(2,'0')} (${dayLinks.length})</span>`;
+ const toggleBtn=document.createElement('button');
+ toggleBtn.type='button';toggleBtn.className='ghost sm';toggleBtn.textContent='+ Add ChatGPT / Docs / Research';
+ head.appendChild(toggleBtn);
+ box.appendChild(head);
+
+ if(dayLinks.length){
+  const list=document.createElement('div');list.className='day-link-list';
+  dayLinks.forEach(l=>{
+   const meta=LINK_TYPES[l.type]||LINK_TYPES.research;
+   const row=document.createElement('div');row.className='day-link-row';
+   row.innerHTML=`<span class="type-pill ${meta.cls}">${meta.icon} ${meta.label}</span><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a><span class="folder-pill">${esc(l.folder)}</span>`;
+   const pinBtn=document.createElement('button');pinBtn.type='button';pinBtn.className='pin-btn'+(l.pinned?' pinned':'');pinBtn.title='Pin link';pinBtn.textContent=l.pinned?'★':'☆';
+   pinBtn.onclick=()=>{togglePinLink(l.id);render()};
+   const delBtn=document.createElement('button');delBtn.type='button';delBtn.className='danger sm';delBtn.textContent='Remove';
+   delBtn.onclick=()=>{deleteSavedLink(l.id)};
+   row.append(pinBtn,delBtn);
+   list.appendChild(row);
+  });
+  box.appendChild(list);
+ }
+
+ const form=document.createElement('form');
+ form.className='inline-link-form view-hidden';
+ const folderOpts=vault.folders.map(f=>`<option value="${esc(f)}"${f===defaultFolderForDay(dayNum)?' selected':''}>${esc(f)}</option>`).join('');
+ form.innerHTML=`<select name="type" aria-label="Link type"><option value="chatgpt">💬 ChatGPT</option><option value="docs">📄 Docs</option><option value="research">🔎 Research</option></select><input name="title" type="text" placeholder="Title (optional)"><input name="url" type="text" inputmode="url" required placeholder="Paste link URL…"><select name="folder" aria-label="Collection">${folderOpts}</select><button type="submit" class="sm">Add</button>`;
+ toggleBtn.onclick=()=>{form.classList.toggle('view-hidden');if(!form.classList.contains('view-hidden'))form.elements.url.focus()};
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const ok=addSavedLink({type:form.elements.type.value,title:form.elements.title.value,url:form.elements.url.value,folder:form.elements.folder.value,day:dayNum});
+  if(ok)render();
+ };
+ box.appendChild(form);
+ return box;
+}
+
 function render(){
  const q=document.getElementById('search').value.toLowerCase(), f=document.getElementById('filter').value, root=document.getElementById('planner');root.innerHTML='';
  weeks.forEach((w,wi)=>{
   const visible=w.days.map((d,di)=>({d,di,n:wi*7+di+1})).filter(x=>{
-   const done=isDone(x.n);const hay=(x.d.join(' ')+' week '+(wi+1)+' day '+x.n).toLowerCase();
+   const done=!!state[x.n]?.done;
+   const dayNotes=state[x.n]?.notes||'';
+   const linkText=vault.links.filter(l=>l.day===x.n).map(l=>`${l.title} ${l.url} ${l.folder} ${l.tags.join(' ')}`).join(' ');
+   const hay=(x.d.join(' ')+' week '+(wi+1)+' day '+x.n+' '+dayNotes+' '+linkText).toLowerCase();
    return (!q||hay.includes(q))&&(f==='all'||(f==='done'?done:!done));
   });
   if(!visible.length)return;
-  const details=document.createElement('details');details.className='week';details.open=!!q||wi===0;
+  const details=document.createElement('details');details.className='week';details.dataset.weekIndex=wi;details.open=!!q||wi===0;
   const summary=document.createElement('summary');
   summary.innerHTML=`<div><div class="week-title">Week ${wi+1} · ${w.title}</div><div class="week-meta">${w.phase}</div></div><span class="week-progress" data-week-progress="${wi}"></span>`;
   details.appendChild(summary);
   visible.forEach(({d,di,n})=>{
-   const item=document.createElement('div');item.className='day'+(isDone(n)?' done':'');
-   const check=document.createElement('input');check.type='checkbox';check.checked=isDone(n);check.setAttribute('aria-label','Mark day '+n+' complete');
+   const item=document.createElement('div');item.className='day'+(state[n]?.done?' done':'');item.id='day-card-'+n;
+   const check=document.createElement('input');check.type='checkbox';check.checked=!!state[n]?.done;check.setAttribute('aria-label','Mark day '+n+' complete');
    check.addEventListener('change',()=>{state[n]=state[n]||{};state[n].done=check.checked;save();item.classList.toggle('done',check.checked)});
    const content=document.createElement('div');
    content.innerHTML=`<div class="day-top"><span class="day-number">DAY ${String(n).padStart(2,'0')}</span><h3>${d[0]}</h3><span class="tag">Week ${wi+1}</span></div><p>${d[1]}</p><div class="deliver"><b>Output:</b> ${d[2]}</div><div class="search"><b>Search / learn:</b> ${d[3]}</div>`;
-   const notes=document.createElement('textarea');notes.className='notes';notes.placeholder='Your notes, links, questions or key takeaways…';notes.value=state[n]?.notes||'';notes.addEventListener('input',()=>{state[n]=state[n]||{};state[n].notes=notes.value;localStorage.setItem(storeKey,JSON.stringify(state))});
+   content.appendChild(buildDayLinksSection(n));
+   const notes=document.createElement('textarea');notes.className='notes';notes.placeholder='Your notes, questions or key takeaways…';notes.value=state[n]?.notes||'';notes.addEventListener('input',()=>{state[n]=state[n]||{};state[n].notes=notes.value;localStorage.setItem(storeKey,JSON.stringify(state))});
    content.appendChild(notes);item.append(check,content);details.appendChild(item);
   });
   root.appendChild(details);
  });
  if(!root.children.length)root.innerHTML='<div class="panel empty">No matching days. Try another search or filter.</div>';
  renderProgress();
+ renderLinkStats();
 }
+
+function populateOrgSelectors(){
+ const folderSel=document.getElementById('orgFolder');
+ const currentFolder=folderSel.value||'General';
+ folderSel.innerHTML=vault.folders.map(f=>`<option value="${esc(f)}">${esc(f)}</option>`).join('');
+ folderSel.value=vault.folders.includes(currentFolder)?currentFolder:'General';
+
+ const daySel=document.getElementById('orgDay');
+ if(!daySel.options.length){
+  let opts='<option value="0">Day: General / Unassigned</option>';
+  allDays.forEach(x=>{opts+=`<option value="${x.global}">Day ${String(x.global).padStart(2,'0')} · ${esc(x.data[0].slice(0,42))}</option>`});
+  daySel.innerHTML=opts;
+ }
+}
+
+function setOrgType(type){
+ selectedOrgType=type;
+ document.querySelectorAll('#orgTypeSwitch .type-choice').forEach(btn=>btn.classList.toggle('active',btn.dataset.type===type));
+ document.getElementById('orgUrl').placeholder=LINK_TYPES[type]?.placeholder||'https://...';
+}
+
+function startEditLink(id){
+ const l=vault.links.find(x=>x.id===id);
+ if(!l)return;
+ switchTab('organizer');
+ setOrgType(l.type);
+ document.getElementById('orgEditId').value=l.id;
+ document.getElementById('orgTitle').value=l.title;
+ document.getElementById('orgUrl').value=l.url;
+ document.getElementById('orgFolder').value=vault.folders.includes(l.folder)?l.folder:'General';
+ document.getElementById('orgDay').value=String(l.day||0);
+ document.getElementById('orgTags').value=(l.tags||[]).join(', ');
+ document.getElementById('orgStatus').value=l.status||'to-review';
+ document.getElementById('orgNote').value=l.note||'';
+ document.getElementById('orgFormTitle').textContent='Edit saved link';
+ document.getElementById('orgSubmitBtn').textContent='Update Link';
+ document.getElementById('orgCancelEdit').classList.remove('view-hidden');
+ document.getElementById('orgForm').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function resetOrgForm(){
+ document.getElementById('orgEditId').value='';
+ document.getElementById('orgForm').reset();
+ setOrgType('chatgpt');
+ document.getElementById('orgFormTitle').textContent='Save a ChatGPT, Docs, or Research link';
+ document.getElementById('orgSubmitBtn').textContent='Save Link';
+ document.getElementById('orgCancelEdit').classList.add('view-hidden');
+}
+
+function jumpToDay(dayNum){
+ if(!dayNum)return;
+ switchTab('planner');
+ document.getElementById('search').value='';
+ document.getElementById('filter').value='all';
+ render();
+ const wi=Math.floor((dayNum-1)/7);
+ const wk=document.querySelector(`details.week[data-week-index="${wi}"]`);
+ if(wk)wk.open=true;
+ const card=document.getElementById('day-card-'+dayNum);
+ if(card){
+  card.scrollIntoView({behavior:'smooth',block:'center'});
+  card.classList.add('flash');
+  setTimeout(()=>card.classList.remove('flash'),1600);
+ }
+}
+
+function createLinkCard(l){
+ const meta=LINK_TYPES[l.type]||LINK_TYPES.research;
+ const st=LINK_STATUS[l.status]||LINK_STATUS['to-review'];
+ const card=document.createElement('article');
+ card.className='link-card';
+ const top=document.createElement('div');
+ top.className='link-card-top';
+ top.innerHTML=`<span class="type-pill ${meta.cls}">${meta.icon} ${meta.label}</span><span class="folder-pill">${esc(l.folder)}</span><span class="status-pill ${st.cls}">${st.label}</span>`;
+ const pin=document.createElement('button');
+ pin.type='button';pin.className='pin-btn'+(l.pinned?' pinned':'');pin.title=l.pinned?'Unpin':'Pin to top';pin.textContent=l.pinned?'★':'☆';
+ pin.onclick=()=>togglePinLink(l.id);
+ top.appendChild(pin);
+
+ const titleLink=document.createElement('a');
+ titleLink.className='link-title';titleLink.href=l.url;titleLink.target='_blank';titleLink.rel='noopener noreferrer';titleLink.textContent=l.title;
+
+ const urlLine=document.createElement('div');
+ urlLine.className='link-url';urlLine.title=l.url;urlLine.textContent=l.url;
+
+ card.append(top,titleLink,urlLine);
+
+ if(l.note){
+  const p=document.createElement('p');p.className='link-note';p.textContent=l.note;card.appendChild(p);
+ }
+
+ const metaTags=document.createElement('div');metaTags.className='link-tags';
+ if(l.day>0){
+  const dayBtn=document.createElement('button');
+  dayBtn.type='button';dayBtn.className='ghost sm';dayBtn.textContent=daySummaryLabel(l.day);
+  dayBtn.onclick=()=>jumpToDay(l.day);
+  metaTags.appendChild(dayBtn);
+ }
+ (l.tags||[]).forEach(t=>{const sp=document.createElement('span');sp.className='tag-chip';sp.textContent='#'+t;metaTags.appendChild(sp)});
+ if(metaTags.children.length)card.appendChild(metaTags);
+
+ const actions=document.createElement('div');actions.className='link-actions';
+ const stSel=document.createElement('select');stSel.setAttribute('aria-label','Review status');
+ Object.entries(LINK_STATUS).forEach(([k,v])=>{const o=document.createElement('option');o.value=k;o.textContent=v.label;if(l.status===k)o.selected=true;stSel.appendChild(o)});
+ stSel.onchange=()=>{l.status=stSel.value;saveVault()};
+
+ const fldSel=document.createElement('select');fldSel.setAttribute('aria-label','Move to collection');
+ vault.folders.forEach(f=>{const o=document.createElement('option');o.value=f;o.textContent=f;if(l.folder===f)o.selected=true;fldSel.appendChild(o)});
+ fldSel.onchange=()=>{l.folder=fldSel.value;saveVault()};
+
+ const copyBtn=document.createElement('button');copyBtn.type='button';copyBtn.className='ghost sm';copyBtn.textContent='Copy';
+ copyBtn.onclick=()=>{navigator.clipboard?.writeText(l.url).then(()=>{copyBtn.textContent='Copied!';setTimeout(()=>copyBtn.textContent='Copy',1100)}).catch(()=>{})};
+
+ const editBtn=document.createElement('button');editBtn.type='button';editBtn.className='secondary sm';editBtn.textContent='Edit';
+ editBtn.onclick=()=>startEditLink(l.id);
+
+ const delBtn=document.createElement('button');delBtn.type='button';delBtn.className='danger sm';delBtn.textContent='Delete';
+ delBtn.onclick=()=>deleteSavedLink(l.id);
+
+ actions.append(stSel,fldSel,copyBtn,editBtn,delBtn);
+ card.appendChild(actions);
+ return card;
+}
+
+function renderOrganizer(){
+ populateOrgSelectors();
+ const typeBar=document.getElementById('orgTypeFilterBar');
+ typeBar.innerHTML='';
+ const typeFilters=[
+  ['all','All Types ('+vault.links.length+')'],
+  ['chatgpt','💬 ChatGPT ('+vault.links.filter(l=>l.type==='chatgpt').length+')'],
+  ['docs','📄 Docs ('+vault.links.filter(l=>l.type==='docs').length+')'],
+  ['research','🔎 Research ('+vault.links.filter(l=>l.type==='research').length+')'],
+  ['pinned','★ Pinned ('+vault.links.filter(l=>l.pinned).length+')']
+ ];
+ typeFilters.forEach(([key,label])=>{
+  const b=document.createElement('button');b.type='button';b.className='chip-btn'+(orgTypeFilter===key?' active':'');b.textContent=label;
+  b.onclick=()=>{orgTypeFilter=key;renderOrganizer()};
+  typeBar.appendChild(b);
+ });
+
+ const folderBar=document.getElementById('orgFolderBar');
+ folderBar.innerHTML='';
+ const allBtn=document.createElement('button');allBtn.type='button';allBtn.className='chip-btn'+(orgFolderFilter==='all'?' active':'');allBtn.textContent='All Collections';
+ allBtn.onclick=()=>{orgFolderFilter='all';renderOrganizer()};
+ folderBar.appendChild(allBtn);
+
+ vault.folders.forEach(f=>{
+  const count=vault.links.filter(l=>l.folder===f).length;
+  const wrap=document.createElement('span');wrap.style.cssText='display:inline-flex;align-items:center;gap:3px';
+  const b=document.createElement('button');b.type='button';b.className='chip-btn'+(orgFolderFilter===f?' active':'');b.textContent=`${f} (${count})`;
+  b.onclick=()=>{orgFolderFilter=f;renderOrganizer()};
+  wrap.appendChild(b);
+  if(f!=='General'){
+   const x=document.createElement('button');x.type='button';x.className='ghost sm';x.title='Delete collection (links move to General)';x.textContent='×';
+   x.onclick=()=>{
+    if(!confirm(`Delete collection "${f}"? Links inside will move to General.`))return;
+    vault.links.forEach(l=>{if(l.folder===f)l.folder='General'});
+    vault.folders=vault.folders.filter(n=>n!==f);
+    if(orgFolderFilter===f)orgFolderFilter='all';
+    saveVault();
+   };
+   wrap.appendChild(x);
+  }
+  folderBar.appendChild(wrap);
+ });
+
+ const q=document.getElementById('orgSearch').value.trim().toLowerCase();
+ const stFilter=document.getElementById('orgStatusFilter').value;
+ const groupBy=document.getElementById('orgGroupBy').value;
+
+ const filtered=vault.links.filter(l=>{
+  if(orgTypeFilter==='pinned'&&!l.pinned)return false;
+  if(orgTypeFilter!=='all'&&orgTypeFilter!=='pinned'&&l.type!==orgTypeFilter)return false;
+  if(orgFolderFilter!=='all'&&l.folder!==orgFolderFilter)return false;
+  if(stFilter!=='all'&&l.status!==stFilter)return false;
+  if(q){
+   const hay=`${l.title} ${l.url} ${l.folder} ${l.note} ${(l.tags||[]).join(' ')} ${daySummaryLabel(l.day)}`.toLowerCase();
+   if(!hay.includes(q))return false;
+  }
+  return true;
+ }).sort((a,b)=>Number(b.pinned)-Number(a.pinned)||b.createdAt.localeCompare(a.createdAt));
+
+ const root=document.getElementById('orgResults');
+ root.innerHTML='';
+ if(!filtered.length){
+  root.innerHTML='<div class="panel empty">No saved links match these filters yet. Add a ChatGPT, Docs, or Research link above (or directly inside any Day card).</div>';
+  return;
+ }
+
+ const groups=new Map();
+ filtered.forEach(l=>{
+  let key='Saved Links';
+  if(groupBy==='folder')key=l.folder||'General';
+  else if(groupBy==='type')key=(LINK_TYPES[l.type]?.icon+' '+LINK_TYPES[l.type]?.label)||'Other';
+  else if(groupBy==='day')key=daySummaryLabel(l.day);
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(l);
+ });
+
+ groups.forEach((items,label)=>{
+  const sec=document.createElement('section');sec.className='group-block';
+  const head=document.createElement('div');head.className='group-head';
+  head.innerHTML=`<h3>${esc(label)}</h3><span>${items.length} link${items.length===1?'':'s'}</span>`;
+  const grid=document.createElement('div');grid.className='link-grid';
+  items.forEach(l=>grid.appendChild(createLinkCard(l)));
+  sec.append(head,grid);
+  root.appendChild(sec);
+ });
+}
+
+function switchTab(tab){
+ activeTab=tab;
+ document.getElementById('plannerView').classList.toggle('view-hidden',tab!=='planner');
+ document.getElementById('organizerView').classList.toggle('view-hidden',tab!=='organizer');
+ document.getElementById('tabPlanner').classList.toggle('active',tab==='planner');
+ document.getElementById('tabOrganizer').classList.toggle('active',tab==='organizer');
+ if(tab==='organizer')renderOrganizer();
+ else render();
+}
+
+document.getElementById('tabPlanner').onclick=()=>switchTab('planner');
+document.getElementById('tabOrganizer').onclick=()=>switchTab('organizer');
+document.querySelectorAll('#orgTypeSwitch .type-choice').forEach(btn=>btn.onclick=()=>setOrgType(btn.dataset.type));
+
+document.getElementById('orgForm').onsubmit=e=>{
+ e.preventDefault();
+ const editId=document.getElementById('orgEditId').value;
+ const payload={
+  type:selectedOrgType,
+  title:document.getElementById('orgTitle').value,
+  url:document.getElementById('orgUrl').value,
+  folder:document.getElementById('orgFolder').value,
+  day:Number(document.getElementById('orgDay').value)||0,
+  tags:document.getElementById('orgTags').value,
+  status:document.getElementById('orgStatus').value,
+  note:document.getElementById('orgNote').value
+ };
+ if(editId){
+  const cleanUrl=normalizeUrl(payload.url);
+  if(!cleanUrl){alert('Please enter a valid http:// or https:// link.');return}
+  const item=vault.links.find(x=>x.id===editId);
+  if(item){
+   item.type=payload.type;
+   item.title=String(payload.title||'').trim()||defaultTitleForUrl(cleanUrl,payload.type);
+   item.url=cleanUrl;
+   item.folder=vault.folders.includes(payload.folder)?payload.folder:'General';
+   item.day=payload.day;
+   item.tags=String(payload.tags||'').split(',').map(x=>x.trim()).filter(Boolean);
+   item.status=LINK_STATUS[payload.status]?payload.status:'to-review';
+   item.note=String(payload.note||'').trim();
+   saveVault();
+  }
+  resetOrgForm();
+ }else{
+  if(addSavedLink(payload))resetOrgForm();
+ }
+};
+document.getElementById('orgCancelEdit').onclick=resetOrgForm;
+
+document.getElementById('addFolderBtn').onclick=()=>{
+ const inp=document.getElementById('newFolderInput');
+ const name=inp.value.trim();
+ if(!name)return;
+ if(!vault.folders.includes(name)){vault.folders.push(name);saveVault()}
+ inp.value='';
+ document.getElementById('orgFolder').value=name;
+};
+
+document.getElementById('orgSearch').addEventListener('input',renderOrganizer);
+document.getElementById('orgStatusFilter').addEventListener('change',renderOrganizer);
+document.getElementById('orgGroupBy').addEventListener('change',renderOrganizer);
 document.getElementById('search').addEventListener('input',render);
 document.getElementById('filter').addEventListener('change',render);
 document.getElementById('expand').onclick=()=>document.querySelectorAll('.week').forEach(x=>x.open=true);
 document.getElementById('collapse').onclick=()=>document.querySelectorAll('.week').forEach(x=>x.open=false);
-document.getElementById('reset').onclick=()=>{if(confirm('Clear all checkmarks and notes on this browser? This cannot be undone.')){state={};save();render()}};
-document.getElementById('export').onclick=()=>{const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),progress:state},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pm-84-day-progress.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('reset').onclick=()=>{if(confirm('Clear all checkmarks and notes on this browser? Saved links in your organiser will be kept.')){state={};save();render()}};
+document.getElementById('export').onclick=()=>{
+ const payload={exportedAt:new Date().toISOString(),progress:state,linksVault:vault};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='study-spark-backup.json';a.click();URL.revokeObjectURL(a.href);
+};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=e=>{
+ const file=e.target.files?.[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(String(reader.result||'{}'));
+   if(data.progress&&typeof data.progress==='object'){state=data.progress;localStorage.setItem(storeKey,JSON.stringify(state))}
+   if(data.linksVault&&Array.isArray(data.linksVault.links)){
+    const folders=Array.isArray(data.linksVault.folders)&&data.linksVault.folders.length?data.linksVault.folders:[...DEFAULT_FOLDERS];
+    vault={folders,links:data.linksVault.links};
+    localStorage.setItem(vaultKey,JSON.stringify(vault));
+   }
+   render();if(activeTab==='organizer')renderOrganizer();
+   alert('Backup imported successfully!');
+  }catch{alert('Could not read that JSON backup file.')}
+  e.target.value='';
+ };
+ reader.readAsText(file);
+};
+
 render();
 </script>
 </body></html>
